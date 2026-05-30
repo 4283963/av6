@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1a3a5c transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 4px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #1a3a5c;
+  border-radius: 2px;
+}
+
+body {
+  background: #0a1628;
+  color: #b8d4e8;
+  overflow: hidden;
+}
+
+@layer components {
+  .cyber-card {
+    @apply relative bg-cyber-bg-card border border-cyber-border rounded overflow-hidden;
+  }
+
+  .cyber-card::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-px;
+    background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+  }
+
+  .cyber-card-glow {
+    @apply cyber-card;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.08), inset 0 0 15px rgba(0, 212, 255, 0.04);
+  }
+
+  .cyber-title {
+    @apply text-cyber-blue font-orbitron text-sm tracking-wider uppercase;
+  }
+
+  .cyber-value {
+    @apply font-orbitron text-cyber-blue font-bold;
+  }
+
+  .cyber-dot {
+    @apply inline-block w-1.5 h-1.5 rounded-full;
+  }
+
+  .cyber-dot-green {
+    @apply cyber-dot bg-cyber-green shadow-[0_0_6px_#2ed573];
+  }
+
+  .cyber-dot-red {
+    @apply cyber-dot bg-cyber-red shadow-[0_0_6px_#ff4757];
+  }
+
+  .cyber-dot-orange {
+    @apply cyber-dot bg-cyber-orange shadow-[0_0_6px_#ffa502];
+  }
+
+  .corner-decoration {
+    @apply absolute w-3 h-3;
+  }
+
+  .corner-tl {
+    @apply top-0 left-0 border-t-2 border-l-2 border-cyber-blue;
+  }
+
+  .corner-tr {
+    @apply top-0 right-0 border-t-2 border-r-2 border-cyber-blue;
+  }
+
+  .corner-bl {
+    @apply bottom-0 left-0 border-b-2 border-l-2 border-cyber-blue;
+  }
+
+  .corner-br {
+    @apply bottom-0 right-0 border-b-2 border-r-2 border-cyber-blue;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
